@@ -2,17 +2,17 @@
 pragma solidity ^0.5.16;
 
 contract Voting {
-    string public candidate1 = "Alice";
-    string public candidate2 = "Bob";
-    string public candidate3 = "Charlie";
+    string public candidate1 = "Nivethitha E";
+    string public candidate2 = "Madhumitha S";
+    string public candidate3 = "Harshetha V";
     
     uint256 public votes1;
     uint256 public votes2;
     uint256 public votes3;
     
     address public admin;
-    bool public votingActive = false;
-    uint256 public votingEndTime = 0;
+    bool public votingActive;
+    uint256 public votingEndTime;
     
     // Track who has voted
     mapping(address => bool) public hasVoted;
@@ -30,6 +30,9 @@ contract Voting {
     
     constructor() public {
         admin = msg.sender;
+        // AUTO-START VOTING FOR 5 HOURS (300 minutes)
+        votingActive = true;
+        votingEndTime = block.timestamp + (300 * 1 minutes);
     }
     
     // Start voting with duration in minutes

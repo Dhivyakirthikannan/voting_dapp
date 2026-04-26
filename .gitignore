@@ -25,3 +25,4 @@ Thumbs.db
 # Project specific
 voting-ui/node_modules/
 voting-ui/build/
+.vercel
